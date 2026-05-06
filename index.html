@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>イベントカウントダウン | あと何日？</title>
+    <meta name="description" content="次の連休やイベントまでの日数をカウントダウンするタイマーです。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Countdown Timer</div>
+    </header>
+
+    <main class="main-container">
+        <section class="hero-section fade-in">
+            <h1 class="hero-title">次のイベントまで<br>あと何日？</h1>
+            <p class="hero-subtitle">連休や大切な予定までの時間をカウントダウンします。</p>
+        </section>
+
+        <section class="timer-section fade-in" style="animation-delay: 0.1s;">
+            <div class="card timer-card">
+                <div class="timer-header">
+                    <h2 class="card-title" id="event-name-display">お正月まで</h2>
+                    <button class="pill-btn" id="edit-event-btn">変更</button>
+                </div>
+                
+                <div class="countdown-display">
+                    <div class="time-block">
+                        <span class="time-value" id="days">00</span>
+                        <span class="time-label">DAYS</span>
+                    </div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block">
+                        <span class="time-value" id="hours">00</span>
+                        <span class="time-label">HOURS</span>
+                    </div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block">
+                        <span class="time-value" id="minutes">00</span>
+                        <span class="time-label">MINUTES</span>
+                    </div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block">
+                        <span class="time-value" id="seconds">00</span>
+                        <span class="time-label">SECONDS</span>
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section fade-in" id="settings-section" style="display: none;">
+            <div class="card settings-card">
+                <h2 class="card-title" style="margin-bottom: 32px;">イベントの設定</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">プリセットから選ぶ</label>
+                    <div class="preset-tabs">
+                        <button class="tab-btn active" data-preset="summer">夏休み</button>
+                        <button class="tab-btn" data-preset="newyear">お正月</button>
+                        <button class="tab-btn" data-preset="gw">ゴールデンウィーク</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">カスタムイベント</label>
+                    <input type="text" id="custom-name" class="form-input" placeholder="イベント名（例：誕生日）">
+                    <input type="date" id="custom-date" class="form-input mt-2">
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="form-actions">
+                    <button class="btn btn-light" id="cancel-btn">キャンセル</button>
+                    <button class="btn btn-primary" id="save-btn">設定を保存</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
